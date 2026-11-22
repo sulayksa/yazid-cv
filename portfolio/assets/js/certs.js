@@ -3,7 +3,7 @@
   'use strict';
   /* ---------------- Certificates data ---------------- */
   const CERTS = [
-    { cat: 'film', kicker: 'مسار الأفلام والسينما · مختومة رسميًا', title: 'المركز الثالث على منطقة الرياض — فيلم «أثر كلمة»', issuer: 'كمصور وإداري وممنتج للفيلم · وزارتا الثقافة والتعليم', img: 'assets/img/cert/cert-film-athar.webp' },
+    { cat: 'film', kicker: 'مسار الأفلام والسينما · مختومة رسميًا', title: 'المركز الثالث على منطقة الرياض — فيلم «أثر كلمة»', issuer: 'ضمن فريق الإدارة التنظيمية والتصوير · وزارتا الثقافة والتعليم', img: 'assets/img/cert/cert-film-athar.webp' },
     { cat: 'service', kicker: 'وسام التميز والتطوع المعتمد · 126 ساعة', title: 'وسام التطوع والتميز المجتمعي (مبادرة كن غيثًا)', issuer: 'مجلس إدارة جمعية التنمية الأهلية بحي الجزيرة', img: 'assets/img/work/jz-honor.jpg' },
     { cat: 'speech', kicker: 'التوستماسترز العالمية للخطابة', title: 'جائزة أفضل خطيب في الخطب الارتجالية — لقاء 414', issuer: 'نادي الصفوة للتوستماسترز · 21 / 8 / 1447هـ', img: 'assets/img/cert/cert-toastmasters-414.webp' },
     { cat: 'speech', kicker: 'التوستماسترز العالمية للخطابة', title: 'جائزة أفضل خطيب في الخطب الارتجالية — لقاء 417', issuer: 'نادي الصفوة للتوستماسترز · 13 / 9 / 1447هـ', img: 'assets/img/cert/cert-toastmasters-417.webp' },
@@ -18,12 +18,13 @@
     { cat: 'excellence', kicker: 'المناسبات والفعاليات الوطنية · مختومة رسميًا', title: 'تفعيل أنشطة اليوم الوطني السعودي 92', issuer: 'رائد النشاط وإدارة المدرسة · الرياض', img: 'assets/img/cert/cert-national-day-92.webp' }
   ];
 
+  const thumb = (src) => 'assets/img/thumb/' + src.split('/').pop().replace(/\.(jpg|webp)$/, '.webp');
   const certsEl = document.getElementById('certs');
   if (certsEl) {
     certsEl.innerHTML = CERTS.map((c, i) => `
-      <button class="cert glass tilt cert-open" data-reveal="up" data-delay="${(i % 3) * 0.08}" data-cat="${c.cat}" data-full="${c.img}" data-title="${c.title}">
+      <button class="cert cert-open" data-reveal="up" data-delay="${(i % 3) * 0.08}" data-cat="${c.cat}" data-full="${c.img}" data-title="${c.title}">
         <span class="cert-num">${i + 1}</span>
-        <span class="cert-paper"><img src="${c.img}" alt="${c.title}" loading="lazy" /></span>
+        <span class="cert-paper"><img src="${thumb(c.img)}" alt="${c.title}" loading="lazy" decoding="async" width="760" height="537" /></span>
         <span class="cert-meta"><small>${c.kicker}</small><strong>${c.title}</strong><em>${c.issuer}</em></span>
       </button>`).join('');
   }

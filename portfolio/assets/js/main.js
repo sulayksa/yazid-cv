@@ -37,6 +37,7 @@
   const header = document.getElementById('header');
   const bar = document.getElementById('progress-bar');
   const tlFill = document.getElementById('tl-fill');
+  const tlCount = document.getElementById('tl-count');
   const timeline = document.querySelector('.steps');
   const parallaxEls = [...document.querySelectorAll('[data-parallax]')].map((el) => ({ el, speed: parseFloat(el.dataset.parallax) || 0, anchor: 0, h: 300 }));
   const tl = { top: 0, h: 1 };
@@ -58,9 +59,6 @@
     if (bar) bar.style.transform = `scale3d(${max > 0 ? Math.min(Math.max(y / max, 0), 1) : 0}, 1, 1)`;
     if (header) {
       header.classList.toggle('is-scrolled', y > 30);
-      const navOpen = document.getElementById('nav')?.classList.contains('is-open');
-      header.classList.toggle('is-hidden', !navOpen && y > 500 && y > lastY + 4);
-      if (y < lastY - 4) header.classList.remove('is-hidden');
     }
     lastY = y;
     if (!reduce) {
@@ -73,6 +71,7 @@
     if (tlFill && timeline) {
       const p = Math.min(Math.max((y + vh * 0.6 - tl.top) / tl.h, 0), 1);
       tlFill.style.transform = `scale3d(${p}, 1, 1)`;
+      if (tlCount) { const n = String(Math.min(9, Math.max(1, Math.ceil(p * 9)))).padStart(2, '0'); if (tlCount.textContent !== n) tlCount.textContent = n; }
     }
   };
   const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };

@@ -8,31 +8,7 @@
   const hasGSAP = !!(window.gsap && window.ScrollTrigger);
   const RB = window.ReactBits;
 
-  /* ---------- Light Rays (hero background) ---------- */
-  const raysHost = document.querySelector('.hero-rays');
-  if (raysHost && RB) {
-    try {
-      const rays = RB.LightRays.mount(raysHost, {
-        raysOrigin: 'top-center',
-        raysColor: '#0f5c3f',
-        lightMode: true,
-        atmosphere: 0,
-        raysSpeed: reduce ? 0 : 0.45,
-        lightSpread: 0.75,
-        rayLength: 1.6,
-        glow: 0.35,
-        haze: 0.35,
-        opacity: 0.5,
-        followMouse: !reduce,
-        mouseInfluence: 0.05,
-        cursorShadow: false,
-        clickPulse: false,
-        intro: !reduce,
-        maxDevicePixelRatio: 1
-      });
-      window.addEventListener('perf-low', () => { rays.destroy(); raysHost.innerHTML = ''; }, { once: true });
-    } catch (e) { console.warn('LightRays unavailable', e); }
-  }
+  const desktopFX = window.matchMedia('(min-width: 981px) and (hover: hover) and (pointer: fine)').matches;
 
   if (!hasGSAP) return; // inline fallback adds .no-gs after 3s
   const { gsap, ScrollTrigger } = window;
@@ -42,7 +18,7 @@
   /* ---------- Lenis on GSAP's ticker (one clock) ---------- */
   document.querySelectorAll('dialog, .nav, [data-scroll-own]').forEach((el) => el.setAttribute('data-lenis-prevent', ''));
   if (!reduce && window.Lenis) {
-    const lenis = new window.Lenis({ lerp: 0.1, wheelMultiplier: 0.9, autoRaf: false, anchors: true });
+    const lenis = new window.Lenis({ lerp: 0.12, wheelMultiplier: 1, autoRaf: false, anchors: true });
     window.__lenis = lenis;
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add((t) => lenis.raf(t * 1000));
@@ -88,7 +64,7 @@
   }
 
   /* ---------- Star Border (primary buttons only) ---------- */
-  if (RB && !reduce) {
+  if (RB && !reduce && desktopFX) {
     document.querySelectorAll('[data-star]').forEach((btn) => {
       const onLight = btn.dataset.star === 'light';
       try {
@@ -100,11 +76,6 @@
   }
 
   if (reduce) return;
-
-  /* ---------- Section reveals ---------- */
-  document.querySelectorAll('main > section:not(.hero) > .container').forEach((wrap) => {
-    gsap.from(wrap, { y: 44, opacity: 0, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: wrap, start: 'top 88%', once: true } });
-  });
 
   /* ---------- [data-reveal] items via batch (keeps tuned CSS transitions, replays like Tower Land) ---------- */
   const items = gsap.utils.toArray('[data-reveal]:not(.hero [data-reveal]), [data-divider]');

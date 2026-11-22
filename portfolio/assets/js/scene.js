@@ -7,7 +7,10 @@ import { RoomEnvironment } from '../vendor/RoomEnvironment.js';
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const mobile = window.matchMedia('(max-width: 760px)').matches;
 const hasGL = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; } })();
-if (!hasGL) throw new Error('WebGL unavailable — static fallback');
+// 3D only where it is cheap: large screens with a mouse. Phones/tablets get the static design (smooth scrolling first).
+const desktop3D = window.matchMedia('(min-width: 981px) and (hover: hover) and (pointer: fine)').matches;
+const enabled3D = hasGL && desktop3D;
+if (!enabled3D) document.querySelectorAll('#hero-canvas, #contact-canvas').forEach((c) => c.remove());
 
 function renderer(canvas) {
   const dpr = Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 1.75);
@@ -54,6 +57,7 @@ function runWhenVisible(el, frame) {
 
 /* ================= HERO ================= */
 (() => {
+  if (!enabled3D) return;
   const canvas = document.getElementById('hero-canvas');
   if (!canvas) return;
   const host = canvas.parentElement;
@@ -146,6 +150,7 @@ function runWhenVisible(el, frame) {
 
 /* ================= CONTACT ================= */
 (() => {
+  if (!enabled3D) return;
   const canvas = document.getElementById('contact-canvas');
   if (!canvas) return;
   const host = canvas.parentElement;
