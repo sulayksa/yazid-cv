@@ -22,8 +22,8 @@
   if (!reduce) {
     const cio = new IntersectionObserver((es) => es.forEach((e) => {
       if (!e.isIntersecting) return; cio.unobserve(e.target);
-      const el = e.target, n = +el.dataset.n, p = el.dataset.p, t0 = performance.now(), ar = (x) => String(x).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]);
-      const f = (t) => { const k = Math.min(1, (t - t0) / 1300); el.textContent = p + ar(Math.round(n * (1 - Math.pow(1 - k, 4)))); if (k < 1) requestAnimationFrame(f); };
+      const el = e.target, n = +el.dataset.n, p = el.dataset.p, t0 = performance.now();
+      const f = (t) => { const k = Math.min(1, (t - t0) / 1300); el.textContent = p + Math.round(n * (1 - Math.pow(1 - k, 4))); if (k < 1) requestAnimationFrame(f); };
       requestAnimationFrame(f);
     }), { threshold: .4 });
     $$('[data-n]').forEach((el) => cio.observe(el));
@@ -47,20 +47,32 @@
     tilt(hero, me, 6); $$('.card').forEach((c) => tilt(c, $('.card-in', c), 9));
   }
 
-  /* ---------- Reveal (once) ---------- */
+  /* ---------- Reveal: الطبقة تتجهز قبل ما يوصلها الزائر، وبعدها تتحرك بدون إعادة رسم ---------- */
   const reveal = $$('[data-in]');
   if (reduce || !('IntersectionObserver' in window)) reveal.forEach((el) => el.classList.add('is-in'));
   else {
-    const io = new IntersectionObserver((es) => es.forEach((e) => {
+    const show = new IntersectionObserver((es) => es.forEach((e) => {
+      const el = e.target, past = e.boundingClientRect.top < 0;
+      if (!e.isIntersecting && !past) return;
+      show.unobserve(el);
+      if (past) { el.classList.add('is-in', 'is-done'); return; }
+      const sibs = [...el.parentElement.children].filter((c) => c.hasAttribute('data-in'));
+      el.style.transitionDelay = Math.min(sibs.indexOf(el), 3) * 50 + 'ms';
+      el.classList.add('is-in');
+      el.addEventListener('transitionend', () => { el.classList.add('is-done'); el.style.transitionDelay = ''; }, { once: true });
+    }));
+    const near = new IntersectionObserver((es) => es.forEach((e) => {
       if (!e.isIntersecting) return;
-      const sibs = [...e.target.parentElement.children].filter((c) => c.hasAttribute('data-in'));
-      const i = Math.max(0, sibs.indexOf(e.target));
-      e.target.style.transitionDelay = Math.min(i, 5) * 70 + 'ms';
-      e.target.classList.add('is-in');
-      io.unobserve(e.target);
-    }), { rootMargin: '0px 0px -6% 0px', threshold: .08 });
-    reveal.forEach((el) => io.observe(el));
+      near.unobserve(e.target); e.target.classList.add('is-near');
+    }), { rootMargin: '0px 0px 90% 0px' });
+    reveal.forEach((el) => { near.observe(el); show.observe(el); });
   }
+
+  /* ---------- Images: تنزل وتنفك قبل الوصول لها ---------- */
+  addEventListener('load', () => setTimeout(async () => {
+    if (navigator.connection && navigator.connection.saveData) return;
+    for (const im of $$('main img[loading=lazy]')) { im.loading = 'eager'; try { await im.decode(); } catch (e) { /* تكمل عادي */ } }
+  }, 600));
 
   /* ---------- Nav: current section + mobile sheet ---------- */
   const nav = $('#nav'), menuBtn = $('#menu-btn');

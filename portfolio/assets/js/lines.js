@@ -2,6 +2,8 @@
 window.Lines = (() => {
   'use strict';
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let moving = 0;
+  addEventListener('scroll', () => { moving = performance.now(); }, { passive: true });
   function stage(host, cv, draw, setup) {
     const g = cv.getContext('2d');
     let w = 0, h = 0, on = false, raf = 0, t = 0, last = 0;
@@ -12,7 +14,7 @@ window.Lines = (() => {
       w = nw; h = nh; cv.width = w * d; cv.height = h * d; g.setTransform(d, 0, 0, d, 0, 0);
       if (setup) setup(g, w, h); paint();
     };
-    const loop = (now) => { if (!on) return; t += Math.min(now - (last || now), 40) / 1000; last = now; paint(); raf = requestAnimationFrame(loop); };
+    const loop = (now) => { if (!on) return; if (now - moving < 90) { last = 0; raf = requestAnimationFrame(loop); return; } /* وقت النزول الأولوية للصفحة */ t += Math.min(now - (last || now), 40) / 1000; last = now; paint(); raf = requestAnimationFrame(loop); };
     new ResizeObserver(size).observe(host); size();
     if (reduce) return;
     new IntersectionObserver(([e]) => { on = e.isIntersecting; last = 0; cancelAnimationFrame(raf); if (on) raf = requestAnimationFrame(loop); }).observe(host);
@@ -44,7 +46,7 @@ window.Lines = (() => {
   /* من التشابك إلى الترتيب: يمين فوضى، يسار خطوط مستقيمة */
   function order(host, cv) {
     stage(host, cv, (g, w, h, t) => {
-      const N = 22, S = w < 700 ? 80 : 130;
+      const N = 22, S = w < 700 ? 70 : 100;
       const line = (i) => h * (.16 + .68 * i / (N - 1));
       for (let c = 0; c < 2; c++) {
         g.beginPath();
