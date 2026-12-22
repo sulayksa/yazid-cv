@@ -47,25 +47,45 @@
     tilt(hero, me, 6); $$('.card').forEach((c) => tilt(c, $('.card-in', c), 9));
   }
 
-  /* ---------- Reveal: الطبقة تتجهز قبل ما يوصلها الزائر، وبعدها تتحرك بدون إعادة رسم ---------- */
+  /* ---------- Reveal 3D: العناوين كلمة كلمة، والباقي قطعة قطعة ---------- */
+  $$('.about-txt p,.now li,.nums>div,main .lead,.ba>div,.xp,.fa,.fb,.fc article,.film-top>div,.film-grid a,.film-t,.bye,.contact .acts,.contact .lines,.huge,#services .btn').forEach((el) => el.setAttribute('data-in', ''));
+  $$('.xp-col').forEach((el) => el.removeAttribute('data-in'));
+  const words = (el) => { // نقسم على الكلمات فقط: الحروف العربية تبقى متصلة
+    const walk = (n) => { [...n.childNodes].forEach((c) => {
+      if (c.nodeType === 1) { if (c.tagName !== 'SVG') walk(c); return; }
+      if (c.nodeType !== 3 || !c.data.trim()) return;
+      const f = document.createDocumentFragment();
+      c.data.split(/(\s+)/).forEach((t) => { if (!t) return; if (!t.trim()) { f.append(' '); return; } const s = document.createElement('span'); s.className = 'w'; s.textContent = t; f.append(s); });
+      c.replaceWith(f);
+    }); }; walk(el);
+    const ws = $$('.w', el); ws.forEach((w, i) => w.style.setProperty('--i', i)); return ws;
+  };
   const reveal = $$('[data-in]');
   if (reduce || !('IntersectionObserver' in window)) reveal.forEach((el) => el.classList.add('is-in'));
   else {
+    reveal.filter((el) => el.matches('h2,.h3,.film-t,.bye')).forEach((el) => { words(el); el.classList.add('by-word'); });
     const show = new IntersectionObserver((es) => es.forEach((e) => {
-      const el = e.target, past = e.boundingClientRect.top < 0;
+      const el = e.target, past = e.boundingClientRect.bottom < 0;
       if (!e.isIntersecting && !past) return;
       show.unobserve(el);
       if (past) { el.classList.add('is-in', 'is-done'); return; }
-      const sibs = [...el.parentElement.children].filter((c) => c.hasAttribute('data-in'));
-      el.style.transitionDelay = Math.min(sibs.indexOf(el), 3) * 50 + 'ms';
+      const sibs = [...el.parentElement.children].filter((c) => c.hasAttribute('data-in') && !c.matches('h2,h3'));
+      el.style.setProperty('--d', Math.max(0, Math.min(sibs.indexOf(el), 5)) * 90 + 'ms');
       el.classList.add('is-in');
-      el.addEventListener('transitionend', () => { el.classList.add('is-done'); el.style.transitionDelay = ''; }, { once: true });
-    }));
+      setTimeout(() => el.classList.add('is-done'), 2400);
+    }), { rootMargin: '0px 0px -9% 0px' });
     const near = new IntersectionObserver((es) => es.forEach((e) => {
       if (!e.isIntersecting) return;
       near.unobserve(e.target); e.target.classList.add('is-near');
-    }), { rootMargin: '0px 0px 90% 0px' });
+    }), { rootMargin: '0px 0px 70% 0px' });
     reveal.forEach((el) => { near.observe(el); show.observe(el); });
+
+    /* الجملة الكبيرة: تنوّر كلمة كلمة مع النزول */
+    const st = $('.state'), sw = words(st); let sq = 0, lit = -1;
+    st.classList.add('scrub');
+    const scrub = () => { sq = 0; const r = st.getBoundingClientRect(), k = (innerHeight * .92 - r.top) / (innerHeight * .5), n = Math.max(0, Math.min(sw.length, Math.ceil(k * sw.length))); if (n <= lit) return; for (let i = Math.max(0, lit); i < n; i++) sw[i].classList.add('on'); lit = n; if (n === sw.length) removeEventListener('scroll', ask); };
+    const ask = () => { if (!sq) sq = requestAnimationFrame(scrub); };
+    addEventListener('scroll', ask, { passive: true }); scrub();
   }
 
   /* ---------- Images: تنزل وتنفك قبل الوصول لها ---------- */
@@ -90,11 +110,9 @@
   links.forEach((a) => a.addEventListener('click', () => setMenu(false)));
   document.addEventListener('click', (e) => { if (nav.classList.contains('is-open') && !e.target.closest('#nav, #menu-btn')) setMenu(false); });
 
-  /* ---------- Manar screens (tabs + gentle auto-rotate) ---------- */
-  const shots = $$('#manar-screens img'), tabs = $$('.screen-tabs [data-s]');
-  let cur = 0, timer = null;
-  const showShot = (i) => { cur = i; shots.forEach((s, k) => s.classList.toggle('is-on', k === i)); tabs.forEach((t, k) => t.setAttribute('aria-selected', String(k === i))); };
-  tabs.forEach((t) => t.addEventListener('click', () => { showShot(+t.dataset.s); clearInterval(timer); }));
+  /* ---------- Screens tabs ---------- */
+  $$('.sheet').forEach((d) => { const im = $$('.screens img', d), tb = $$('[data-s]', d); tb.forEach((t, i) => t.addEventListener('click', () => { im.forEach((x, k) => x.classList.toggle('is-on', k === i)); tb.forEach((x, k) => x.setAttribute('aria-selected', String(k === i))); })); });
+
   /* ---------- Certificates: filter + rail ---------- */
   const rail = $('#docs'), docs = $$('.doc', rail), chips = $$('.chips [data-f]'), rp = $('#rail-prev'), rn = $('#rail-next');
   const ends = () => {

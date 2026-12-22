@@ -1,9 +1,9 @@
 /* يزيد إلياس: أبيض، أزرق، أحمر الشماغ، رملي
    NT Panorama للعناوين، AMoshref للجملة الكبيرة والأرقام، Plex للنصوص */
-@font-face{font-family:Panorama;src:url(../fonts/panorama.woff2?v=13) format("woff2");font-display:swap}
-@font-face{font-family:Num;src:url(../fonts/numbers.woff2?v=13) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+30-39,U+2B}
-@font-face{font-family:NumText;src:url(../fonts/numbers-text.woff2?v=13) format("woff2");font-display:swap;unicode-range:U+30-39,U+2B;size-adjust:74%}
-@font-face{font-family:Amoshref;src:url(../fonts/amoshref.woff2?v=13) format("woff2");font-display:swap}
+@font-face{font-family:Panorama;src:url(../fonts/panorama.woff2?v=14) format("woff2");font-display:swap}
+@font-face{font-family:Num;src:url(../fonts/numbers.woff2?v=14) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+30-39,U+2B}
+@font-face{font-family:NumText;src:url(../fonts/numbers-text.woff2?v=14) format("woff2");font-display:swap;unicode-range:U+30-39,U+2B;size-adjust:74%}
+@font-face{font-family:Amoshref;src:url(../fonts/amoshref.woff2?v=14) format("woff2");font-display:swap}
 @font-face{font-family:Plex;src:url(../fonts/plex-arabic-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Plex;src:url(../fonts/plex-arabic-500.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:Plex;src:url(../fonts/plex-arabic-700.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -87,10 +87,20 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
   @keyframes up{from{transform:translateY(36px);opacity:0}}
   .slab{animation:wipe .9s var(--ease) both;transform-origin:0 50%}@keyframes wipe{from{transform:scaleX(0)}}
   .me img{animation:rise 1s .15s var(--ease) both}@keyframes rise{from{transform:translateY(5%);opacity:0}}
-  .js [data-in]{opacity:.15;transform:translate3d(0,26px,0);transition:opacity .8s cubic-bezier(.22,.61,.36,1),transform 1.1s cubic-bezier(.16,1,.3,1)}
-  .js [data-in].is-near{will-change:transform,opacity}
-  .js [data-in].is-in{opacity:1;transform:translate3d(0,0,0)}
+  /* دخول 3D: الشي مخفي، يقوم من ورا ويستقر */
+  .js [data-in]{opacity:0;transform:perspective(1100px) translate3d(0,64px,-60px) rotateX(-24deg);transform-origin:50% 0;transition:opacity .9s cubic-bezier(.33,1,.68,1) var(--d,0ms),transform 1.25s cubic-bezier(.16,1,.3,1) var(--d,0ms)}
+  .js .card[data-in]:not(.is-in){transform:perspective(1200px) translate3d(0,90px,-160px) rotateX(-30deg) rotateY(-10deg)}
+  .js .fa[data-in]:not(.is-in),.js .film-grid a[data-in]:not(.is-in){transform:perspective(1200px) translate3d(0,70px,-140px) rotateY(16deg)}
+  .js .fb[data-in]:not(.is-in){transform:perspective(1200px) translate3d(0,70px,-140px) rotateY(-16deg)}
+  .js [data-in].is-near:not(.by-word){will-change:transform,opacity}
+  .js [data-in].is-in{opacity:1;transform:perspective(1100px) translate3d(0,0,0) rotateX(0) rotateY(0)}
   .js [data-in].is-done{transform:none;will-change:auto;transition:none}
+  .js [data-in].by-word{opacity:1;transform:none;transition:none}
+  .by-word .w{display:inline-block;opacity:0;transform:perspective(700px) translate3d(0,.7em,-40px) rotateX(-75deg);transform-origin:50% 100%;transition:opacity .7s cubic-bezier(.33,1,.68,1) calc(var(--i)*85ms),transform 1.15s cubic-bezier(.16,1,.3,1) calc(var(--i)*85ms)}
+  .by-word.is-near .w{will-change:transform,opacity}
+  .by-word.is-in .w{opacity:1;transform:perspective(700px) translate3d(0,0,0) rotateX(0)}
+  .by-word.is-done .w{transform:none;will-change:auto;transition:none}
+  .scrub .w{opacity:.13;transition:opacity .55s ease-out}.scrub .w.on{opacity:1}
 }
 
 /* الأرقام */
@@ -275,7 +285,13 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 .logo{white-space:nowrap}.bye{padding-bottom:.18em}
 @media(max-width:899px){.hero h1{font-size:min(17.6vw,8rem)}}
 @media(max-width:359px){.logo{font-size:1.55rem}}
-.logo{display:flex;align-items:center;gap:10px}.mk{height:40px;width:auto;flex:none}
-@media(max-width:359px){.mk{height:32px}.logo{gap:7px}}
-@media(max-width:429px){.logo{font-size:1.6rem;gap:8px}.mk{height:34px}}
-@media(max-width:359px){.logo{font-size:1.3rem;gap:6px}.mk{height:28px}.bar .btn-sm{padding-inline:.8em}}
+.more{display:flex;flex-wrap:wrap;gap:4px 22px}
+/* بطاقتان عريضتان: منار ودلما */
+.p-manar,.p-delma{grid-column:span 2}
+@media(min-width:760px){
+  .p-manar .card-in,.p-delma .card-in{display:grid;grid-template-columns:5fr 7fr;grid-template-rows:1fr auto auto 1fr}
+  .p-manar img,.p-delma img{grid-area:1/2/5/3;height:100%;aspect-ratio:auto;border-bottom:0;border-right:4px solid var(--blue);min-height:0}
+  .p-manar h3,.p-delma h3{grid-row:1;align-self:end;font-size:clamp(1.9rem,2.8vw,2.9rem)}
+  .p-manar .client,.p-delma .client{grid-row:2}.p-manar .brief,.p-delma .brief{grid-row:3}
+}
+@media(max-width:759px){.p-raqmi{grid-column:span 2}.p-manar img,.p-delma img,.p-raqmi img{aspect-ratio:16/9}}
