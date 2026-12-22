@@ -1,9 +1,9 @@
 /* يزيد إلياس: أبيض، أزرق، أحمر الشماغ، رملي
    NT Panorama للعناوين، AMoshref للجملة الكبيرة والأرقام، Plex للنصوص */
-@font-face{font-family:Panorama;src:url(../fonts/panorama.woff2?v=14) format("woff2");font-display:swap}
-@font-face{font-family:Num;src:url(../fonts/numbers.woff2?v=14) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+30-39,U+2B}
-@font-face{font-family:NumText;src:url(../fonts/numbers-text.woff2?v=14) format("woff2");font-display:swap;unicode-range:U+30-39,U+2B;size-adjust:74%}
-@font-face{font-family:Amoshref;src:url(../fonts/amoshref.woff2?v=14) format("woff2");font-display:swap}
+@font-face{font-family:Panorama;src:url(../fonts/panorama.woff2?v=15) format("woff2");font-display:swap}
+@font-face{font-family:Num;src:url(../fonts/numbers.woff2?v=15) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+30-39,U+2B}
+@font-face{font-family:NumText;src:url(../fonts/numbers-text.woff2?v=15) format("woff2");font-display:swap;unicode-range:U+30-39,U+2B;size-adjust:74%}
+@font-face{font-family:Amoshref;src:url(../fonts/amoshref.woff2?v=15) format("woff2");font-display:swap}
 @font-face{font-family:Plex;src:url(../fonts/plex-arabic-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Plex;src:url(../fonts/plex-arabic-500.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:Plex;src:url(../fonts/plex-arabic-700.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -295,3 +295,4 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
   .p-manar .client,.p-delma .client{grid-row:2}.p-manar .brief,.p-delma .brief{grid-row:3}
 }
 @media(max-width:759px){.p-raqmi{grid-column:span 2}.p-manar img,.p-delma img,.p-raqmi img{aspect-ratio:16/9}}
+.xp .proof{display:flex;flex-wrap:wrap;gap:2px 20px;margin-top:6px}
