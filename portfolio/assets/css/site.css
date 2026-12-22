@@ -1,9 +1,9 @@
 /* يزيد إلياس: أبيض، أزرق، أحمر الشماغ، رملي
    NT Panorama للعناوين، AMoshref للجملة الكبيرة والأرقام، Plex للنصوص */
-@font-face{font-family:Panorama;src:url(../fonts/panorama.woff2?v=12) format("woff2");font-display:swap}
-@font-face{font-family:Num;src:url(../fonts/numbers.woff2?v=12) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+30-39,U+2B}
-@font-face{font-family:NumText;src:url(../fonts/numbers-text.woff2?v=12) format("woff2");font-display:swap;unicode-range:U+30-39,U+2B;size-adjust:74%}
-@font-face{font-family:Amoshref;src:url(../fonts/amoshref.woff2?v=12) format("woff2");font-display:swap}
+@font-face{font-family:Panorama;src:url(../fonts/panorama.woff2?v=13) format("woff2");font-display:swap}
+@font-face{font-family:Num;src:url(../fonts/numbers.woff2?v=13) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+30-39,U+2B}
+@font-face{font-family:NumText;src:url(../fonts/numbers-text.woff2?v=13) format("woff2");font-display:swap;unicode-range:U+30-39,U+2B;size-adjust:74%}
+@font-face{font-family:Amoshref;src:url(../fonts/amoshref.woff2?v=13) format("woff2");font-display:swap}
 @font-face{font-family:Plex;src:url(../fonts/plex-arabic-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Plex;src:url(../fonts/plex-arabic-500.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:Plex;src:url(../fonts/plex-arabic-700.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -275,3 +275,7 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 .logo{white-space:nowrap}.bye{padding-bottom:.18em}
 @media(max-width:899px){.hero h1{font-size:min(17.6vw,8rem)}}
 @media(max-width:359px){.logo{font-size:1.55rem}}
+.logo{display:flex;align-items:center;gap:10px}.mk{height:40px;width:auto;flex:none}
+@media(max-width:359px){.mk{height:32px}.logo{gap:7px}}
+@media(max-width:429px){.logo{font-size:1.6rem;gap:8px}.mk{height:34px}}
+@media(max-width:359px){.logo{font-size:1.3rem;gap:6px}.mk{height:28px}.bar .btn-sm{padding-inline:.8em}}
