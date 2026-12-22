@@ -1,12 +1,7 @@
-# يزيد يعقوب إلياس — الموقع الشخصي
+# يزيد يعقوب إلياس، الموقع الشخصي
 
-موقع ثابت بدون مكتبات خارجية: HTML + CSS + JavaScript.
+موقع ثابت بدون مكتبات: `index.html` و`assets/css/site.css` و`assets/js/site.js`.
 
-- `index.html` — كل الأقسام (الرئيسية، نبذة، الأعمال، المهارات، المسيرة، أثر كلمة، الميدان، الشهادات، التواصل)
-- `assets/css/site.css` — الهوية والتخطيط (Mobile-first)
-- `assets/js/site.js` — القائمة، الفهرس، الظهور عند التمرير، تصفية الشهادات، عارض الصور
-- `assets/fonts/` — IBM Plex Sans Arabic (woff2، رخصة OFL)
-- `assets/img/` — صور المشاريع والشهادات بأحجام متعددة
-- `assets/docs/Yazid-Elyas-CV.pdf` — السيرة الذاتية
-
-النشر: يكفي رفع المجلد كما هو (GitHub Pages أو Cloudflare Pages بدون أمر بناء).
+- الخطوط: NT Panorama Naskh للعناوين، AMoshref Naskh V2 للأرقام والجملة الكبيرة (استخدام شخصي غير تجاري)، IBM Plex Sans Arabic للنصوص (OFL).
+- صورة معاينة الروابط: `assets/img/share-v1.jpg`. عند تغييرها غيّر اسم الملف في وسوم `og:image` حتى تتحدث في واتساب.
+- السيرة الذاتية: `assets/docs/Yazid-Elyas-CV.pdf`

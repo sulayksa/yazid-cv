@@ -6,21 +6,9 @@
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 
-  /* ---------- Scroll: bar state + progress (one rAF) ---------- */
-  const bar = $('#bar'), prog = $('#progress');
-  let ticking = false;
-  const onScroll = () => {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(() => {
-      const y = window.scrollY, max = root.scrollHeight - window.innerHeight;
-      bar.classList.toggle('is-scrolled', y > 8);
-      prog.style.transform = `scaleX(${max > 0 ? Math.min(y / max, 1) : 0})`;
-      ticking = false;
-    });
-  };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
+  /* ---------- Bar state ---------- */
+  const bar = $('#bar');
+  new IntersectionObserver(([e]) => bar.classList.toggle('is-solid', !e.isIntersecting), { rootMargin: '-90px 0px 0px 0px' }).observe($('#top'));
 
   /* ---------- Reveal (once) ---------- */
   const reveal = $$('[data-in]');
@@ -35,20 +23,6 @@
       io.unobserve(e.target);
     }), { rootMargin: '0px 0px -6% 0px', threshold: .08 });
     reveal.forEach((el) => io.observe(el));
-  }
-
-  /* ---------- Count-ups ---------- */
-  const counters = $$('[data-count]');
-  const run = (el) => {
-    const to = +el.dataset.count, pre = el.dataset.prefix || '';
-    if (reduce) { el.textContent = pre + to; return; }
-    const t0 = performance.now(), d = 1400;
-    const step = (t) => { const k = Math.min((t - t0) / d, 1); el.textContent = pre + Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
-    requestAnimationFrame(step);
-  };
-  if ('IntersectionObserver' in window) {
-    const cio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { run(e.target); cio.unobserve(e.target); } }), { threshold: .6 });
-    counters.forEach((c) => cio.observe(c));
   }
 
   /* ---------- Nav: current section + mobile sheet ---------- */
@@ -72,46 +46,29 @@
   let cur = 0, timer = null;
   const showShot = (i) => { cur = i; shots.forEach((s, k) => s.classList.toggle('is-on', k === i)); tabs.forEach((t, k) => t.setAttribute('aria-selected', String(k === i))); };
   tabs.forEach((t) => t.addEventListener('click', () => { showShot(+t.dataset.s); clearInterval(timer); }));
-  if (shots.length && !reduce && 'IntersectionObserver' in window) {
-    new IntersectionObserver(([e]) => {
-      clearInterval(timer);
-      if (e.isIntersecting) timer = setInterval(() => showShot((cur + 1) % shots.length), 4000);
-    }).observe($('#manar-screens'));
-  }
-
-  /* ---------- Certificates: filter + show-more ---------- */
-  const docsWrap = $('#docs'), docs = $$('.doc', docsWrap), moreBtn = $('#docs-more'), chips = $$('.chips [data-f]');
-  const LIMIT = 6;
-  let filter = 'all', expanded = false;
-  const layout = () => {
-    let shown = 0;
-    docs.forEach((d) => {
-      const match = filter === 'all' || d.dataset.cat === filter;
-      d.hidden = !match;
-      d.classList.toggle('is-extra', match && ++shown > LIMIT);
-    });
-    const collapsible = filter === 'all' && shown > LIMIT;
-    docsWrap.classList.toggle('is-collapsed', collapsible && !expanded);
-    moreBtn.parentElement.hidden = !collapsible;
-    moreBtn.setAttribute('aria-expanded', String(expanded));
-    moreBtn.firstChild.textContent = expanded ? 'عرض أقل' : `عرض كل الشهادات (${docs.length})`;
+  /* ---------- Certificates: filter + rail ---------- */
+  const rail = $('#docs'), docs = $$('.doc', rail), chips = $$('.chips [data-f]'), rp = $('#rail-prev'), rn = $('#rail-next');
+  const ends = () => {
+    const x = Math.abs(rail.scrollLeft), max = rail.scrollWidth - rail.clientWidth;
+    rp.disabled = x < 8; rn.disabled = x > max - 8;
   };
+  const move = (d) => rail.scrollBy({ left: -d * rail.clientWidth * .7, behavior: reduce ? 'auto' : 'smooth' }); // RTL
+  rp.addEventListener('click', () => move(-1));
+  rn.addEventListener('click', () => move(1));
+  rail.addEventListener('scroll', ends, { passive: true });
+  window.addEventListener('resize', ends);
   chips.forEach((c) => c.addEventListener('click', () => {
-    filter = c.dataset.f;
     chips.forEach((x) => x.setAttribute('aria-selected', String(x === c)));
-    layout();
+    docs.forEach((d) => { d.hidden = c.dataset.f !== 'all' && d.dataset.cat !== c.dataset.f; });
+    rail.scrollLeft = 0; ends();
   }));
-  moreBtn.addEventListener('click', () => {
-    expanded = !expanded; layout();
-    if (!expanded) $('#records').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
-  });
-  layout();
+  ends();
 
   /* ---------- Viewer ---------- */
   const viewer = $('#viewer'), vImg = $('#viewer-img'), vCap = $('#viewer-caption'), vCount = $('#viewer-count'), vStage = $('#viewer-stage');
   const vPrev = $('#viewer-prev'), vNext = $('#viewer-next'), vClose = $('#viewer-close');
   let group = [], idx = 0, lastFocus = null;
-  const visible = (el) => !el.closest('[hidden]') && !el.closest('.is-collapsed .is-extra');
+  const visible = (el) => !el.closest('[hidden]');
   const show = (i) => {
     idx = (i + group.length) % group.length;
     const a = group[idx], src = a.getAttribute('href');
