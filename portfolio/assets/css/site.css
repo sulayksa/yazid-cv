@@ -287,14 +287,14 @@ h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}
 @media(max-width:359px){.logo{font-size:1.55rem}}
 .more{display:flex;flex-wrap:wrap;gap:4px 22px}
 /* بطاقتان عريضتان: منار ودلما */
-.p-manar,.p-delma{grid-column:span 2}
+.p-manar,.p-delma,.p-hemmatak{grid-column:span 2}
 @media(min-width:760px){
-  .p-manar .card-in,.p-delma .card-in{display:grid;grid-template-columns:5fr 7fr;grid-template-rows:1fr auto auto 1fr}
-  .p-manar img,.p-delma img{grid-area:1/2/5/3;height:100%;aspect-ratio:auto;border-bottom:0;border-right:4px solid var(--blue);min-height:0}
-  .p-manar h3,.p-delma h3{grid-row:1;align-self:end;font-size:clamp(1.9rem,2.8vw,2.9rem)}
-  .p-manar .client,.p-delma .client{grid-row:2}.p-manar .brief,.p-delma .brief{grid-row:3}
+  .p-manar .card-in,.p-delma .card-in,.p-hemmatak .card-in,.p-raqmi .card-in{display:grid;grid-template-columns:5fr 7fr;grid-template-rows:1fr auto auto 1fr}
+  .p-manar img,.p-delma img,.p-hemmatak img,.p-raqmi img{grid-area:1/2/5/3;height:100%;aspect-ratio:auto;border-bottom:0;border-right:4px solid var(--blue);min-height:0}
+  .p-manar h3,.p-delma h3,.p-hemmatak h3,.p-raqmi h3{grid-row:1;align-self:end;font-size:clamp(1.9rem,2.8vw,2.9rem)}
+  .p-manar .client,.p-delma .client,.p-hemmatak .client,.p-raqmi .client{grid-row:2}.p-manar .brief,.p-delma .brief,.p-hemmatak .brief,.p-raqmi .brief{grid-row:3}.p-raqmi img{object-position:100% 0}
 }
-@media(max-width:759px){.p-raqmi{grid-column:span 2}.p-manar img,.p-delma img,.p-raqmi img{aspect-ratio:16/9}}
+.p-raqmi{grid-column:span 2}@media(max-width:759px){.p-manar img,.p-delma img,.p-hemmatak img,.p-raqmi img{aspect-ratio:16/9}}
 .xp .proof{display:flex;flex-wrap:wrap;gap:2px 20px;margin-top:6px}
 /* العناوين الممدودة: AMoshref لأن مدّه مقوّس */
 .h2,.h3,.xp-head{font-family:var(--num);-webkit-text-stroke:.012em;word-spacing:.03em}

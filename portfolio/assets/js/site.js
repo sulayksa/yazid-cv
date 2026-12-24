@@ -126,7 +126,7 @@
   window.addEventListener('resize', ends);
   chips.forEach((c) => c.addEventListener('click', () => {
     chips.forEach((x) => x.setAttribute('aria-selected', String(x === c)));
-    docs.forEach((d) => { d.hidden = c.dataset.f !== 'all' && d.dataset.cat !== c.dataset.f; });
+    docs.forEach((d) => { d.hidden = c.dataset.f !== 'all' && !d.dataset.cat.split(' ').includes(c.dataset.f); });
     rail.scrollLeft = 0; ends();
   }));
   ends();
